@@ -1,0 +1,46 @@
+{
+  "name": "sqlite-server",
+  "version": "1.0.0",
+  "description": "SQLite Database Server for Smart Factory Maintenance System",
+  "main": "src/server.js",
+  "bin": "src/server.js",
+  "pkg": {
+    "assets": [
+      "node_modules/**/*"
+    ],
+    "targets": [
+      "node18-win-x64",
+      "node18-macos-x64",
+      "node18-linux-x64"
+    ],
+    "outputPath": "dist"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test tests/**/*.test.js",
+    "build": "pkg . --compress Brotli --output sqlite-server-win.exe --targets node18-win-x64"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "better-sqlite3": "^8.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "body-parser": "^1.20.2",
+    "morgan": "^1.10.0",
+    "jsonwebtoken": "^9.1.0",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "pkg": "^5.8.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Smart Factory Team",
+  "license": "MIT"
+}
